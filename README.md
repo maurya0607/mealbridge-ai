@@ -1,51 +1,60 @@
 # MealBridge AI
 
 > **A phone line that turns surplus meals into a confirmed collection — not just another donation lead.**  
-> *Akashwani Calling / Idea Brief*
+> *Akashwani Calling / Hackathon Prototype*
 
-MealBridge AI is a multilingual voice agent (Telugu, Hindi, and English) for event organisers that finds an eligible local food-relief partner, checks the partner’s stated capacity and collection window, and coordinates a two-sided pickup confirmation before the request is marked as arranged.
+MealBridge AI is a multilingual AI voice agent (**Telugu, Hindi, and English**) for event organisers that finds an eligible local food-relief partner in Hyderabad, checks the partner’s stated capacity and collection window, and coordinates a **two-sided pickup confirmation** before the request is marked as arranged.
 
 ---
 
-## The Problem
-At the close of a wedding or community event, caterers and venue managers are juggling staff, venue clearance, and transport. Calling multiple charities and repeating the same details often leads to missed connections—leaving packed meals without a recipient.
-
-## Why Voice?
-In a kitchen or loading area with hands occupied and little time to type, a phone call lets organisers naturally describe the food and collection window in **Telugu, Hindi, or English**. The agent asks only the next useful question and reads back the request before submitting it.
+## Tech Stack
+- **Frontend:** React.js (Voice Call Simulator, Admin Dashboard, Partner Directory, Request Logs)
+- **Backend:** Node.js + Express.js
+- **Database:** MongoDB (Mongoose) with automatic in-memory fallback for local demos
+- **Voice AI Integration:** Halloo Converse (Dynamic Webhook Tool + Post-Call Result Webhook)
 
 ---
 
 ## How It Works
-Instead of acting as a simple donation hotline, MealBridge AI ranks possible partners using four recorded checks:
+Instead of acting as a simple donation hotline, MealBridge AI ranks possible partners using **four recorded checks**:
 1. **Service-area fit**
-2. **Accepted food category**
+2. **Accepted food category** (vegetarian, non-vegetarian, packaged)
 3. **Available capacity**
 4. **Pickup-window fit**
 
 ### Request Lifecycle
-`Draft` → `Partner asked` → `Accepted` → `Collected`
+`Draft` → `Partner Asked` → `Accepted` → `Collected`
 
-If a partner declines or the pickup window expires, the agent reopens the search or routes the case to a human coordinator. A request is **never** marked as a booking until both sides confirm.
-
----
-
-## Edge Cases & Escalation
-- **Unclear food details:** Asks focused follow-ups; does not infer missing facts.
-- **No partner accepts in time:** Keeps the request pending, offers a human coordinator, and never promises collection.
-- **Safety concern or conflicting information:** Stops automated matching and escalates immediately. *(The agent does not inspect or certify food as safe.)*
+If a partner declines or the pickup window expires, the agent reopens the search or escalates the case to a human coordinator. A request is **never** marked as arranged until both sides confirm.
 
 ---
 
-## Trust & Boundaries
-- Coordinates logistics only; does not determine whether food is safe to eat.
-- Shares only necessary collection details with a proposed partner after getting the organiser’s permission.
-- Clearly distinguishes between a **pending request** and a **confirmed pickup**.
-- Never asks for OTPs, Aadhaar, passwords, or bank/card details.
+## Trust & Safety Boundaries
+- Coordinates logistics only; **never** claims food is safe to eat or certifies food quality.
+- Asks the organiser for explicit permission before sharing request details with a partner.
+- Escalates safety concerns, spoiled/conflicting details, or no-partner cases to a human coordinator.
+- **Never** requests OTPs, Aadhaar, passwords, or banking/card details.
 
 ---
 
-## Prototype Scope
-- **Location:** One Hyderabad zone (e.g., Banjara Hills)
-- **Data:** Fictional partner directory, service areas, opening hours, food categories, capacity, pickup slots, and request logs
-- **Languages:** Telugu, Hindi, and English call flow
-- **Target Metric:** 70% share of eligible requests receiving partner-confirmed pickup across a controlled set of mock calls without manual coordinator intervention
+## Quick Start
+
+```bash
+cd mealbridge-ai
+npm install
+npm start
+```
+
+Open `http://localhost:3000` in your browser.
+
+---
+
+## API Endpoints
+- `GET /api/health` — Server & database status
+- `GET /api/partners` — Hyderabad partner directory
+- `POST /api/match` — Run 4-check partner matching
+- `GET /api/requests` — List all food requests
+- `POST /api/requests` — Create a new food request
+- `PATCH /api/requests/:id` — Update request status (`Accepted`, `Collected`, `Escalated`)
+- `POST /api/halloo/tool/match` — Halloo Converse live dynamic webhook tool
+- `POST /api/halloo/webhook` — Halloo Converse post-call `call.completed` webhook
