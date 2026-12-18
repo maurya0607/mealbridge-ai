@@ -133,7 +133,7 @@ app.get('/api/requests', async (req, res) => {
 
 app.post('/api/requests', async (req, res) => {
   const data = req.body || {};
-  const id = `MB${requestCounter++}`;
+  const id = `MB${Date.now().toString().slice(-5)}`;
   const payload = {
     id,
     requestId: id,
@@ -193,7 +193,7 @@ app.post('/api/halloo/tool/match', async (req, res) => {
 // Halloo Converse Result Webhook: Post-call transcript & outcome logging
 app.post('/api/halloo/webhook', async (req, res) => {
   const { event, call_id, agent_id, outcome, summary, transcript, contact } = req.body || {};
-  const id = `MB${requestCounter++}`;
+  const id = `MB${Date.now().toString().slice(-5)}`;
   const payload = {
     id,
     requestId: id,

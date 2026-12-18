@@ -114,10 +114,6 @@ function App() {
     resetCall('en');
   }, []);
 
-  useEffect(() => {
-    transcriptEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-  }, [transcript]);
-
   const resetCall = (targetLang = lang) => {
     setTranscript([{ role: 'agent', text: LANG_COPY[targetLang].greeting, time: new Date().toLocaleTimeString() }]);
     setMatches([]);
@@ -247,7 +243,7 @@ function App() {
         setCallState((prev) => ({ ...prev, step: 'done' }));
       } else {
         setCallState((prev) => ({ ...prev, topPartner: top }));
-        addMessage('agent', LANG_COPY[lang].askConsent(next.venue, next.mealCount, next.category, top.name));
+        addMessage('agent', LANG_COPY[lang].askConsent(next.venue, next.mealCount, next.category, top.partner.name));
       }
     } else if (callState.step === 'consent') {
       const agreed = /(yes|ok|sure|share|proceed|haan|ha|avunu|సరే|हाँ)/i.test(lower);
@@ -268,15 +264,15 @@ function App() {
           storage: callState.storage,
           pickupWindow: callState.pickupWindow,
           organiserConsent: true,
-          partnerId: partner.partnerId,
-          partnerName: partner.name,
+          partnerId: partner.partner.partnerId,
+          partnerName: partner.partner.name,
           status: 'Partner Asked',
           checks: partner.checks,
           notes: 'Organiser consented. Waiting for partner confirmation.'
         })
       });
       await loadData();
-      addMessage('agent', LANG_COPY[lang].partnerAsked(partner.name));
+      addMessage('agent', LANG_COPY[lang].partnerAsked(partner.partner.name));
       setCallState((prev) => ({ ...prev, organiserConsent: true, step: 'done' }));
     }
   };

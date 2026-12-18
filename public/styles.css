@@ -557,3 +557,42 @@ body {
   opacity: 0.75;
   margin-bottom: 3px;
 }
+
+/* Sticky Professional Navbar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+/* Visual Polish */
+.brand-badge {
+  background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 100%);
+  box-shadow: 0 3px 8px rgba(27, 67, 50, 0.25);
+}
+
+.card {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+  transition: box-shadow 0.2s ease;
+}
+
+.partner-card {
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.partner-card:hover {
+  transform: translateY(-1px);
+  border-color: var(--primary);
+}
+
+.btn, .chip, .lang-btn {
+  transition: all 0.15s ease;
+}
+
+.stat-box {
+  background: linear-gradient(180deg, #ffffff 0%, #f6f4ef 100%);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+}
